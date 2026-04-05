@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Vlog</title>
+
+    <link rel="stylesheet" href="diger.css">
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+    <div class="loginBox">
+        <h2>Qeydiyyat / Giriş 💖</h2>
+
+        <input type="text" id="nameInput" placeholder="Ad">
+        <input type="text" id="surnameInput" placeholder="Soyad">
+        <input type="email" id="emailInput" placeholder="Email">
+        <input type="password" id="passwordInput" placeholder="Şifrə">
+
+        <button onclick="enterSite()">Daxil ol</button>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="headerBg">
+
+        <div class="header_nav">
+            <nav class="navbarMenu container">
+
+                <a class="logo" href="#">
+                    <img src="https://www.designmantic.com/logo-images/166699.png" alt="logo">
+                </a>
+
+                <ul id="menu">
+                    <li><a class="menu_item active" href="#">Home</a></li>
+                    <li><a class="menu_item" href="#about">About</a></li>
+                    <li><a class="menu_item" href="#services">Services</a></li>
+                    <li><a class="menu_item" href="#contact">Contact</a></li>
+                </ul>
+
+            </nav>
+        </div>
+
+        <div class="header-main container">
+            <div class="header-text">
+                <h1>Wink, Smile & Shine ✨</h1>
+                <p>Professional Makeup & Beauty Services</p>
+                <button class="btn" onclick="scrollToContact()">Əlaqə</button>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+<section id="about" style="padding-top:50px;">
+    <div class="container">
+
+        <div class="section2-text">
+            <h3>Makeup and Beauty Vlog</h3>
+        </div>
+
+        <div class="section-main1">
+
+            <div class="image-section main-images">
+                <img src="https://i.pinimg.com/736x/5f/44/b5/5f44b503f76f4aaf6f24db67aa137d03.jpg">
+            </div>
+
+            <div class="image-section imgSectionBg">
+                <h3>Beauty Vlog By</h3>
+                <h2>Lea Roland</h2>
+
+                <div class="imgBg">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv48IfTxvgDjmC-8ki8R3-_xcU3IsESH8B5A&s">
+                </div>
+            </div>
+
+            <div class="image-section main-images">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdXaxl-AjBTTF6sCJ4TFOasiwuBpJuljKp5A&s">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="services">
+    <div class="container">
+
+        <div class="section2-text">
+            <h3>About Me</h3>
+        </div>
+
+        <a href="https://www.youtube.com/watch?v=oQkQv1ULyzs" target="_blank">
+            <div class="makeup-video">
+                <div class="video-text">
+                    <p>Your #1 beauty vlog 🎥</p>
+                </div>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<footer id="contact">
+    <div class="footerBg">
+
+        <div class="container forms">
+            <h3>Contact Me</h3>
+
+            <form id="subscribeForm">
+
+                <input type="email" id="email" placeholder="Email daxil et">
+                <p id="emailError" class="error">Email düzgün deyil</p>
+
+                <div class="footerCheckbox">
+                    <input type="checkbox" id="subscribeCheckbox">
+                    <label>Bülletenə abunə olmaq istəyirəm</label>
+                </div>
+
+                <p id="checkboxError" class="error">Checkbox seçilməlidir</p>
+
+                <button type="submit">Göndər</button>
+
+            </form>
+
+            <p id="successMsg" class="success"></p>
+
+        </div>
+
+    </div>
+</footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
