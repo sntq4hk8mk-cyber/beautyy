@@ -12,25 +12,30 @@ const pool = new Pool({
   user: "postgres",
   host: "localhost",
   database: "beauty_vlog",
-  password: "12345"
+  password: "12345",
   port: 5432,
 });
 
 //  REGISTER 
 app.post("/register", async (req, res) => {
-  const { name, surname, email, password } = req.body;
+    const { name, surname, email, password } = req.body;
+    
+    console.log("Qeydiyyat sorğusu gəldi:", name, surname); // Terminalda yoxlamaq üçün
 
-  try {
-    await pool.query(
-      'INSERT INTO "user"(name, surname, email, password) VALUES ($1,$2,$3,$4)', [name, surname, email, password]
-    );
+    try {
+        // Mütləq "user" dırnaqda olmalıdır və qarşısında await olmalıdır
+        const result = await pool.query(
+            'INSERT INTO "user" (name, surname, email, password) VALUES ($1, $2, $3, $4) RETURNING *',
+            [name, surname, email, password]
+        );
 
-    res.json({ success: true, message: "Qeydiyyat uğurlu" });
-  } catch (err) {
-    res.json({ success: false, message: "Email artıq mövcuddur" });
-  }
+        console.log("Bazaya uğurla yazıldı:", result.rows[0]);
+        res.status(200).json({ success: true, message: "Məlumat bazaya yazıldı!" });
+    } catch (err) {
+        console.error("Baza xətası:", err.message);
+        res.status(500).json({ success: false, error: err.message });
+    }
 });
-
 // ================= LOGIN =================
 app.post("/login", async (req, res) => {
   const { email, password } = req.body;
